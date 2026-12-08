@@ -13,7 +13,7 @@ import listMessage from './utils/listMessage';
 
 const argsv = minimist(argv.slice(2));
 
-const resolveAndInitialize = (template, appName) => {
+const resolveAndInitialize = async (template, appName) => {
   const safeName = appName === '.' ? '.' : path.basename(appName);
   const targetDirectory = path.join(process.cwd(), safeName);
   const sourceDir = path.resolve(
@@ -22,7 +22,7 @@ const resolveAndInitialize = (template, appName) => {
     `${template}`,
   );
 
-  initialize(sourceDir, targetDirectory, appName);
+  await initialize(sourceDir, targetDirectory, appName);
 };
 
 const app = async (args) => {
@@ -104,14 +104,14 @@ const app = async (args) => {
         process.exit(0);
       }
 
-      resolveAndInitialize(templateResponse.template, appNameResponse.appName);
+      await resolveAndInitialize(templateResponse.template, appNameResponse.appName);
     } catch (err) {
       console.error(colors.error(err.message));
       process.exit(1);
     }
   } else {
     try {
-      resolveAndInitialize(templateArg, appNameArg);
+      await resolveAndInitialize(templateArg, appNameArg);
     } catch (err) {
       console.error(colors.error(err.message));
       process.exit(1);

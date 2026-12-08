@@ -16,7 +16,7 @@ describe('react-rspack template', () => {
   });
 
   test('implemented react-rspack template', async () => {
-    await execa`node index.js --template react-rspack ${appNameMock}`;
+    await execa`node index.js --with react-rspack ${appNameMock}`;
 
     const packageJson = readFileSync(`${genPath}/package.json`, 'utf8');
     expect(packageJson).toContain('rspack');

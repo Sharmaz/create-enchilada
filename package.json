@@ -10,9 +10,9 @@
     "dev": "rollup --config --watch",
     "cov:clean": "rimraf .nyc_output && rimraf coverage",
     "cov:unit": "NODE_OPTIONS=--experimental-vm-modules jest --forceExit --colors --detectOpenHandles -c jest.config.unit.js",
-    "test:unit": "npm-run-all cov:clean cov:unit; [ -t 1 ] && stty sane && tput cnorm || true",
+    "test:unit": "npm-run-all cov:clean cov:unit; s=$?; [ -t 1 ] && stty sane && tput cnorm; exit $s",
     "cov:e2e": "NODE_ENV=e2e NODE_OPTIONS=--experimental-vm-modules jest --forceExit --colors --detectOpenHandles --runInBand -c jest.config.e2e.js",
-    "test:e2e": "NODE_ENV=e2e npm-run-all cov:clean cov:e2e; [ -t 1 ] && stty sane && tput cnorm || true"
+    "test:e2e": "NODE_ENV=e2e npm-run-all cov:clean cov:e2e; s=$?; [ -t 1 ] && stty sane && tput cnorm; exit $s"
   },
   "repository": {
     "type": "git",

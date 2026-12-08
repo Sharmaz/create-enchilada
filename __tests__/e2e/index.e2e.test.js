@@ -45,16 +45,19 @@ describe('prompt messages', () => {
 
   test('prompt not avaliable directory', async () => {
     mkdirSync(genPath, { recursive: true });
-    const { exitCode, stdout } = await runTest([mainPath], [ENTER, ENTER, ENTER, appNameMock, ENTER]);
-    expect(exitCode).toBe(0);
-    expect(stdout).toContain('Target directory already exist!');
+    const { exitCode, stderr } = await runTest([mainPath], [ENTER, ENTER, ENTER, appNameMock, ENTER]);
+    expect(exitCode).toBe(1);
+    expect(stderr).toContain('Target directory already exist!');
+    expect(stderr).not.toMatch(/^\s+at /m);
   });
 });
 
 describe('Passing arguments to main app', () => {
   test('Passing a invalid template', async () => {
-    const { stdout } = await execa`node index.js --template no-template ${appNameMock}`;
-    expect(stdout).toContain('Invalid Template');
+    const { exitCode, stderr } = await execa({ reject: false })`node index.js --with no-template ${appNameMock}`;
+    expect(exitCode).toBe(1);
+    expect(stderr).toContain('Invalid Template');
+    expect(stderr).not.toMatch(/^\s+at /m);
   });
 
   test('Passing args -t', async () => {
@@ -92,7 +95,7 @@ describe('Current directory support', () => {
 
   test('Scaffolding into current directory using . flag', async () => {
     mkdirSync(genPath, { recursive: true });
-    const { stdout } = await execa('node', [join(mainPath, 'index.js'), '--template', 'vanilla-js', '.'], { cwd: genPath });
+    const { stdout } = await execa('node', [join(mainPath, 'index.js'), '--with', 'vanilla-js', '.'], { cwd: genPath });
 
     const packageJson = readFileSync(join(genPath, 'package.json'), 'utf8');
     expect(stdout).toContain('Finished generating your app');
