@@ -9,7 +9,7 @@ A CLI scaffolding tool that generates web application projects from templates.
 npx create-enchilada
 
 # Non-interactive (recommended for agents)
-npx create-enchilada --template <template> <project-name>
+npx create-enchilada --with <template> <project-name>
 
 # List all templates with full stack details
 npx create-enchilada --list
@@ -19,7 +19,7 @@ npx create-enchilada --list
 
 | Flag | Alias | Description |
 |------|-------|-------------|
-| `--template NAME` | `-t` | Use a specific template by name |
+| `--with NAME` | `-t` | Use a specific template by name |
 | `--list` | `-l` | Print all templates with stack details, then exit |
 | `--help` | `-h` | Print usage summary, then exit |
 
@@ -41,16 +41,16 @@ npx create-enchilada --list
 
 ```bash
 # Scaffold a React + Vite project
-npx create-enchilada --template react my-app
+npx create-enchilada --with react my-app
 
 # Scaffold a full-featured React project with TypeScript
-npx create-enchilada --template react-dev-typescript my-app
+npx create-enchilada --with react-dev-typescript my-app
 
 # Scaffold a Node.js REST API
-npx create-enchilada --template node-express my-api
+npx create-enchilada --with node-express my-api
 
 # Scaffold into the current directory (directory must already exist)
-npx create-enchilada --template vanilla-js .
+npx create-enchilada --with vanilla-js .
 ```
 
 ## Notes

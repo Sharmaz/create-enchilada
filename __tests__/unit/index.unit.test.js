@@ -52,7 +52,9 @@ describe('Passing arguments to main app', () => {
   });
 
   test('Passing a invalid template', async () => {
-    const { stderr } = await execa('node', ['index.js', '--with', 'no-template', appNameMock], { reject: false });
+    const { exitCode, stderr } = await execa('node', ['index.js', '--with', 'no-template', appNameMock], { reject: false });
+    expect(exitCode).toBe(1);
     expect(stderr).toContain('Invalid Template');
+    expect(stderr).not.toMatch(/^\s+at /m);
   });
 });
